@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="Generator" content="EditPlus®">
+  <meta name="Author" content="">
+  <meta name="Keywords" content="">
+  <meta name="Description" content="">
+  <title>Document</title>
+ </head>
+ <body>
+  <!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Made | Hediyenin En Şık Hali</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- İkonlar için FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+        /* GENEL AYARLAR & DEĞİŞKENLER */
+        :root {
+            --primary-color: #2c1e16;
+            --accent-color: #e63946;
+            --accent-hover: #c92a36;
+            --secondary-color: #1d3557;
+            --bg-color: #fcfcfc;
+            --text-color: #333;
+            --text-light: #666;
+            --border-color: #eaeaea;
+            --shadow-sm: 0 4px 6px rgba(0,0,0,0.05);
+            --shadow-md: 0 10px 20px rgba(0,0,0,0.08);
+            --shadow-lg: 0 15px 30px rgba(0,0,0,0.12);
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Poppins', sans-serif; 
+        }
+        
+        body { 
+            background-color: var(--bg-color); 
+            color: var(--text-color); 
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        
+        a { text-decoration: none; color: inherit; transition: color 0.3s; }
+        ul { list-style: none; }
+
+        /* ÜST BİLGİ ETİKETLERİ */
+        .top-bar {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            background-color: var(--primary-color);
+            color: rgba(255,255,255,0.9);
+            padding: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            flex-wrap: wrap;
+        }
+        .top-bar i { color: var(--accent-color); margin-right: 5px; }
+
+        /* HEADER YAPI */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo h1 { 
+            color: var(--primary-color); 
+            font-size: 2.2rem; 
+            font-weight: 800; 
+            letter-spacing: -1px;
+        }
+        .logo h1 span { color: var(--accent-color); }
+
+        .search-box {
+            display: flex;
+            flex: 0.5;
+            border: 2px solid var(--border-color);
+            border-radius: 50px;
+            overflow: hidden;
+            transition: border-color 0.3s;
+            background: #f9f9f9;
+        }
+        .search-box:focus-within { border-color: var(--primary-color); background: white;}
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            padding: 12px 25px;
+            outline: none;
+            background: transparent;
+            font-size: 0.95rem;
+        }
+
+        .search-box button {
+            background: transparent;
+            color: var(--primary-color);
+            border: none;
+            padding: 0 25px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+        .search-box button:hover { color: var(--accent-color); }
+
+        .user-actions { display: flex; gap: 25px; }
+        .action-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            position: relative;
+            color: var(--text-light);
+            transition: color 0.3s;
+        }
+        .action-item:hover { color: var(--primary-color); }
+        .action-item i { font-size: 1.4rem; margin-bottom: 6px; color: var(--primary-color); transition: transform 0.3s; }
+        .action-item:hover i { transform: translateY(-3px); color: var(--accent-color); }
+        
+        .badge {
+            position: absolute;
+            top: -5px;
+            right: 0px;
+            background: var(--accent-color);
+            color: white;
+            font-size: 0.7rem;
+            padding: 3px 7px;
+            border-radius: 50%;
+            font-weight: bold;
+            border: 2px solid white;
+        }
+
+        /* DROPDOWN MENÜLER */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: -20px;
+            background: white;
+            box-shadow: var(--shadow-lg);
+            border-radius: 12px;
+            width: 350px;
+            z-index: 100;
+            padding: 20px;
+            text-align: left;
+            border: 1px solid var(--border-color);
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .dropdown-container:hover .dropdown-menu { display: block; }
+
+        .notifications a {
+            display: block;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            font-size: 0.85rem;
+            background: #f8f9fa;
+            color: var(--text-color);
+        }
+        .notifications a:hover { background: #ffeeef; color: var(--accent-color); }
+        .dropdown-title { font-weight: 700; margin-bottom: 15px; font-size: 1.1rem; color: var(--primary-color); }
+
+        .cart-item { display: flex; gap: 15px; margin-bottom: 15px; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 15px;}
+        .cart-item:last-child { border-bottom: none; }
+        .cart-item img { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; }
+        .cart-item p { font-size: 0.9rem; margin-bottom: 5px; }
+        .cart-item strong { color: var(--accent-color); }
+        .btn-checkout { width: 100%; padding: 12px; background: var(--accent-color); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 1rem; transition: background 0.3s;}
+        .btn-checkout:hover { background: var(--accent-hover); }
+
+        /* NAVİGASYON ALT MENÜ */
+        .bottom-nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 15px 5%;
+            background: white;
+            border-bottom: 1px solid var(--border-color);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .bottom-nav a { position: relative; padding-bottom: 5px; }
+        .bottom-nav a::after {
+            content: ''; position: absolute; width: 0; height: 2px; bottom: 0; left: 0; background-color: var(--accent-color); transition: width 0.3s;
+        }
+        .bottom-nav a:hover::after { width: 100%; }
+        .bottom-nav a:hover { color: var(--accent-color); }
+        .highlight { color: var(--accent-color); font-weight: 600; }
+
+        /* HERO BANNER */
+        .hero-banner {
+            height: 500px;
+            background: linear-gradient(to right, rgba(0,0,0,0.7), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=1920&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+        }
+        .hero-content {
+            max-width: 600px;
+            color: white;
+        }
+        .hero-content h2 { font-size: 3.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+        .hero-content p { font-size: 1.1rem; margin-bottom: 30px; opacity: 0.9; }
+        .btn-hero { padding: 15px 40px; background: var(--accent-color); color: white; border: none; border-radius: 50px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: transform 0.3s, background 0.3s; }
+        .btn-hero:hover { background: var(--accent-hover); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(230, 57, 70, 0.4); }
+
+        /* HEDİYE BULMA MOTORU */
+        .gift-finder { 
+            padding: 30px 40px; 
+            background: white; 
+            text-align: center; 
+            max-width: 900px;
+            margin: -60px auto 50px; 
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            z-index: 10;
+        }
+        .finder-container { display: flex; justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap; }
+        .gift-finder h3 { color: var(--primary-color); font-size: 1.4rem; font-weight: 700; width: 100%; text-align: left; margin-bottom: 10px; border-bottom: 2px solid #eee; padding-bottom: 10px;}
+        .gift-finder select { flex: 1; min-width: 200px; padding: 15px 20px; border: 1px solid var(--border-color); border-radius: 8px; outline: none; font-size: 1rem; background: #f9f9f9; color: var(--text-color); cursor: pointer;}
+        .gift-finder select:focus { border-color: var(--primary-color); }
+        .btn-find { padding: 15px 30px; background: var(--primary-color); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 1rem; transition: background 0.3s; }
+        .btn-find:hover { background: var(--secondary-color); }
+
+        /* FOTOĞRAFLI KATEGORİLER */
+        .visual-categories {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 20px 5% 60px;
+            flex-wrap: wrap;
+        }
+        .cat-circle { text-align: center; cursor: pointer; transition: transform 0.3s; }
+        .cat-circle:hover { transform: translateY(-10px); }
+        .cat-circle img {
+            width: 130px; height: 130px; border-radius: 50%; object-fit: cover;
+            box-shadow: var(--shadow-md); border: 4px solid white; margin-bottom: 15px;
+            transition: box-shadow 0.3s;
+        }
+        .cat-circle:hover img { box-shadow: var(--shadow-lg); border-color: #fff3f4; }
+        .cat-circle span { font-weight: 600; font-size: 1rem; display: block; color: var(--primary-color); }
+
+        /* BANNERLAR */
+        .banner-section { display: flex; padding: 0 5% 60px; gap: 30px; }
+        .banner { flex: 1; padding: 50px 40px; border-radius: 20px; color: white; text-align: left; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; min-height: 250px;}
+        .banner h2 { font-size: 2rem; font-weight: 800; margin-bottom: 15px; position: relative; z-index: 2; }
+        .banner p { font-size: 1.1rem; opacity: 0.9; position: relative; z-index: 2; max-width: 80%; }
+        .bg-blue { background: linear-gradient(135deg, #1d3557, #457b9d); }
+        .bg-orange { background: linear-gradient(135deg, #e76f51, #f4a261); }
+        .banner i { position: absolute; right: -20px; bottom: -20px; font-size: 12rem; opacity: 0.1; transform: rotate(-15deg); z-index: 1;}
+
+        /* ÜRÜN BÖLÜMLERİ VE SLIDERLAR */
+        .product-slider { padding: 60px 5%; background: white; }
+        .bg-light { background: #f8f9fa; }
+        .discount-bg { background: linear-gradient(to right, #e63946, #d00000); color: white;}
+        
+        .slider-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 40px; border-bottom: 2px solid var(--border-color); padding-bottom: 15px; }
+        .slider-header h2 { font-size: 1.8rem; font-weight: 700; color: var(--primary-color); }
+        .discount-bg .slider-header h2 { color: white; border-color: rgba(255,255,255,0.2); }
+        .discount-bg .slider-header { border-color: rgba(255,255,255,0.2); }
+        
+        .btn-discover { padding: 10px 25px; background: transparent; border: 2px solid var(--primary-color); color: var(--primary-color); border-radius: 50px; cursor: pointer; font-weight: 600; transition: all 0.3s;}
+        .btn-discover:hover { background: var(--primary-color); color: white; }
+        .discount-bg .btn-discover { border-color: white; color: white; }
+        .discount-bg .btn-discover:hover { background: white; color: var(--accent-color); }
+
+        .grid-products { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        
+        .product-card { background: white; padding: 15px; border-radius: 16px; border: 1px solid var(--border-color); transition: all 0.3s; cursor: pointer; position: relative;}
+        .product-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-8px); border-color: transparent;}
+        .product-card img { width: 100%; height: 220px; object-fit: cover; border-radius: 10px; margin-bottom: 20px; }
+        
+        .badge-discount { position: absolute; top: 25px; left: 25px; background: var(--accent-color); color: white; padding: 5px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: bold; z-index: 2;}
+
+        .product-card h4 { font-size: 1.05rem; font-weight: 500; color: #444; margin-bottom: 10px; line-height: 1.4; height: 42px; overflow: hidden; }
+        .product-card .price { font-size: 1.3rem; font-weight: 700; color: var(--primary-color); }
+        .discount-bg .product-card h4 { color: #333; }
+
+        /* WHATSAPP FLOAT BUTTON */
+        .whatsapp-btn { position: fixed; bottom: 30px; right: 30px; background-color: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 35px; box-shadow: var(--shadow-lg); z-index: 9999; transition: transform 0.3s; text-decoration: none;}
+        .whatsapp-btn:hover { transform: scale(1.1); color: white; }
+
+        /* FOOTER */
+        .main-footer { background: var(--primary-color); color: #ccc; padding: 80px 5% 20px; margin-top: 60px; font-size: 0.95rem; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 50px; margin-bottom: 50px; }
+        .footer-col h3 { color: white; margin-bottom: 25px; font-size: 1.2rem; font-weight: 600; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a { transition: color 0.3s, padding-left 0.3s; }
+        .footer-col ul li a:hover { color: var(--accent-color); padding-left: 5px; }
+        .contact-info p { margin-bottom: 15px; display: flex; align-items: center; gap: 15px; }
+        .contact-info i { color: var(--accent-color); font-size: 1.2rem;}
+
+        .social-icons { display: flex; gap: 15px; margin-top: 30px; }
+        .social-icons a { width: 45px; height: 45px; background: rgba(255,255,255,0.05); display: flex; justify-content: center; align-items: center; border-radius: 50%; color: white; font-size: 1.2rem; transition: all 0.3s; }
+        .social-icons a:hover { background: var(--accent-color); transform: translateY(-5px); }
+
+        .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 25px; font-size: 0.9rem; }
+
+        /* MOBİL UYUM */
+        @media (max-width: 768px) {
+            .top-bar { display: none; }
+            .main-header { flex-direction: column; gap: 20px; padding: 15px; }
+            .logo h1 { font-size: 1.8rem; }
+            .search-box { width: 100%; order: 3; }
+            .user-actions { width: 100%; justify-content: space-between; order: 2; padding: 0 10px;}
+            .hero-banner { height: 400px; padding: 0 20px; text-align: center;}
+            .hero-content h2 { font-size: 2.2rem; }
+            .gift-finder { margin: -30px 20px 40px; padding: 25px 20px; }
+            .gift-finder select { width: 100%; }
+            .btn-find { width: 100%; }
+            .bottom-nav, .visual-categories { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 20px; -webkit-overflow-scrolling: touch;}
+            .bottom-nav::-webkit-scrollbar, .visual-categories::-webkit-scrollbar { display: none; }
+            .bottom-nav a { white-space: nowrap; }
+            .cat-circle { flex: 0 0 auto; }
+            .banner-section { flex-direction: column; padding: 0 20px 40px;}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ÜST BİLGİ VE GÜVEN ETİKETLERİ -->
+    <div class="top-bar">
+        <span><i class="fas fa-truck"></i> 1000 TL Üzeri Ücretsiz Kargo</span>
+        <span><i class="fas fa-gift"></i> Ücretsiz Şık Hediye Paketi Seçeneği</span>
+        <span><i class="fas fa-lock"></i> 256-bit SSL Güvenli Alışveriş</span>
+        <span><i class="fas fa-shipping-fast"></i> İstanbul İçi Aynı Gün Teslimat</span>
+    </div>
+
+    <!-- ANA HEADER -->
+    <header class="main-header">
+        <div class="logo">
+            <h1>Happy<span>Made</span></h1>
+        </div>
+        
+        <div class="search-box">
+            <input type="text" placeholder="Ürün, kategori veya hediye ara...">
+            <button><i class="fas fa-search"></i></button>
+        </div>
+
+        <div class="user-actions">
+            <!-- Bildirimler -->
+            <div class="action-item dropdown-container">
+                <i class="fa-regular fa-bell"></i>
+                <span class="badge">3</span>
+                <span>Bildirimler</span>
+                <div class="dropdown-menu notifications">
+                    <p class="dropdown-title">Kampanyalar & Bildirimler</p>
+                    <a href="#">🎉 Premium Filtre Kahve ürünlerimizde net %20 indirim başladı!</a>
+                    <a href="#">🎁 Sevgiliye özel çikolata kutularında kargo bedava fırsatını kaçırma.</a>
+                    <a href="#">🔥 İsme Özel Kalem modellerine ahşap serisi eklendi.</a>
+                </div>
+            </div>
+
+            <div class="action-item">
+                <i class="fa-regular fa-user"></i>
+                <span>Giriş Yap</span>
+            </div>
+
+            <div class="action-item">
+                <i class="fa-regular fa-heart"></i>
+                <span class="badge" style="background:#1d3557;">5</span>
+                <span>Favorilerim</span>
+            </div>
+
+            <div class="action-item dropdown-container">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="badge">2</span>
+                <span>Sepetim</span>
+                <div class="dropdown-menu">
+                    <p class="dropdown-title">Sepet Özeti</p>
+                    <div class="cart-item">
+                        <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?w=100&fit=crop" alt="Kahve">
+                        <div>
+                            <p>Premium Filtre Kahve</p>
+                            <strong>240.00 TL</strong>
+                        </div>
+                    </div>
+                    <div class="cart-item">
+                        <img src="https://images.unsplash.com/photo-1548907040-4baa42d10919?w=100&fit=crop" alt="Çikolata">
+                        <div>
+                            <p>Artisan Çikolata Kutusu</p>
+                            <strong>185.00 TL</strong>
+                        </div>
+                    </div>
+                    <button class="btn-checkout">Sepete Git (425.00 TL)</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ALT MENÜ -->
+    <nav class="bottom-nav">
+        <a href="#">Yeni Gelenler</a>
+        <a href="#">Sevgiliye Özel</a>
+        <a href="#">Kime Hediye</a>
+        <a href="#">Ne Hediyesi</a>
+        <a href="#">Popüler Hediyeler</a>
+        <a href="#">Tüm Ürünler</a>
+        <a href="#" class="highlight">Fırsat Ürünleri</a>
+        <a href="#" class="highlight">Kişiye Özel</a>
+    </nav>
+
+    <!-- HERO BÖLÜMÜ -->
+    <section class="hero-banner">
+        <div class="hero-content">
+            <h2>Sevdiklerinizi Mutlu Etmenin En Güzel Yolu</h2>
+            <p>Kişiye özel tasarımlar, el yapımı artisan çikolatalar ve özenle hazırlanan hediye kutuları ile unutulmaz anılar biriktirin.</p>
+            <button class="btn-hero">Koleksiyonu İncele</button>
+        </div>
+    </section>
+
+    <!-- HEDİYE BULMA MOTORU -->
+    <section class="gift-finder">
+        <div class="finder-container">
+            <h3><i class="fas fa-magic" style="color:var(--accent-color); margin-right:10px;"></i>Hediye Sihirbazı</h3>
+            <select name="kime" id="kime">
+                <option value="">Kime Hediye Bakıyorsunuz?</option>
+                <option value="kadin">Kadına Hediye</option>
+                <option value="erkek">Erkeğe Hediye</option>
+                <option value="arkadas">Arkadaşa Hediye</option>
+                <option value="sevgili">Sevgiliye Hediye</option>
+                <option value="anne">Anneye Hediye</option>
+                <option value="baba">Babaya Hediye</option>
+            </select>
+
+            <select name="ne" id="ne">
+                <option value="">Özel Bir Konsept Seçin</option>
+                <option value="dogum">Doğum Günü</option>
+                <option value="yildonumu">Yıl Dönümü</option>
+                <option value="tebrik">Yeni İş / Tebrik</option>
+                <option value="icimden-geldi">İçimden Geldi</option>
+            </select>
+
+            <button class="btn-find">Mükemmel Hediyeyi Bul</button>
+        </div>
+    </section>
+
+    <!-- FOTOĞRAFLI KATEGORİLER -->
+    <section class="visual-categories">
+        <div class="cat-circle"><img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=150&h=150&fit=crop" alt="Sevgili"><span>Sevgili</span></div>
+        <div class="cat-circle"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=150&h=150&fit=crop" alt="Arkadaş"><span>Arkadaş</span></div>
+        <div class="cat-circle"><img src="https://images.unsplash.com/photo-1558636508-e0db3814bd1d?w=150&h=150&fit=crop" alt="Doğum Günü"><span>Doğum Günü</span></div>
+        <div class="cat-circle"><img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=150&h=150&fit=crop" alt="Yıl Dönümü"><span>Yıl Dönümü</span></div>
+        <div class="cat-circle"><img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=150&h=150&fit=crop" alt="Hediye Kutusu"><span>Hediye Kutusu</span></div>
+        <div class="cat-circle"><img src="https://images.unsplash.com/photo-1607083206869-4c7672e72a8a?w=150&h=150&fit=crop" alt="İndirimli"><span>İndirimli Hediyeler</span></div>
+        <div class="cat-circle"><img src="https://images.unsplash.com/photo-1628102491629-778571d893a3?w=150&h=150&fit=crop" alt="Kampanya"><span>Sana Özel</span></div>
+    </section>
+
+    <!-- BANNERLAR -->
+    <section class="banner-section">
+        <div class="banner bg-blue">
+            <i class="fas fa-motorcycle"></i>
+            <h2>İstanbul İçi<br>Aynı Gün Teslimat!</h2>
+            <p>Saat 12:00'ye kadar verilen siparişler, özel kuryelerimizle gün içinde kapınızda.</p>
+        </div>
+        <div class="banner bg-orange">
+            <i class="fas fa-puzzle-piece"></i>
+            <h2>Kişiye Özel<br>Puzzle & Tasarımlar</h2>
+            <p>En güzel anılarınızı ve fotoğraflarınızı eğlenceli bir yapboza dönüştürün.</p>
+        </div>
+    </section>
+
+    <!-- En Beğenilenler -->
+    <section class="product-slider bg-light">
+        <div class="slider-header">
+            <h2>Haftanın En Beğenilenleri</h2>
+            <button class="btn-discover">Tümünü Gör</button>
+        </div>
+        <div class="grid-products">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?w=400&h=300&fit=crop" alt="Kahve">
+                <h4>Premium Filtre Kahve Seti</h4>
+                <p class="price">240.00 TL</p>
+            </div>
+            <div class="product-card">
+                <span class="badge-discount">Çok Satan</span>
+                <img src="https://images.unsplash.com/photo-1548907040-4baa42d10919?w=400&h=300&fit=crop" alt="Çikolata">
+                <h4>Karamelli Artisan El Yapımı Çikolata</h4>
+                <p class="price">185.00 TL</p>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&h=300&fit=crop" alt="Kupa">
+                <h4>Kişiye Özel Sihirli Kupa Bardak</h4>
+                <p class="price">150.00 TL</p>
+            </div>
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=400&h=300&fit=crop" alt="Kutu">
+                <h4>Gurme Kahve & Çikolata Hediye Kutusu</h4>
+                <p class="price">550.00 TL</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- İsme Özel Kalem -->
+    <section class="product-slider">
+        <div class="slider-header">
+            <h2>İsme Özel Kalem</h2>
+            <button class="btn-discover">Hemen Keşfet</button>
+        </div>
+        <div class="grid-products">
+            <div class="product-card"><img src="https://images.unsplash.com/photo-1585336261022-680e295ce3fe?w=400&h=300&fit=crop" alt="Kalem"><h4>İsme Özel Lüks Mat Siyah Kalem</h4><p class="price">180.00 TL</p></div>
+            <div class="product-card"><img src="https://images.unsplash.com/photo-1568205612837-017257d2310a?w=400&h=300&fit=crop" alt="Kalem"><h4>Kutulu Altın Detaylı Roller Kalem</h4><p class="price">250.00 TL</p></div>
+            <div class="product-card"><img src="https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=400&h=300&fit=crop" alt="Kalem"><h4>İkili İsme Özel Deri Kılıflı Kalem Seti</h4><p class="price">340.00 TL</p></div>
+            <div class="product-card"><img src="https://images.unsplash.com/photo-1520121401995-928cd50d4e27?w=400&h=300&fit=crop" alt="Kalem"><h4>Ahşap Muhafazalı İmza Kalemi</h4><p class="price">290.00 TL</p></div>
+        </div>
+    </section>
+
+    <!-- Senin İçin Seçtiklerimiz -->
+    <section class="product-slider bg-light">
+        <div class="slider-header">
+            <h2>Senin İçin Seçtiklerimiz</h2>
+            <button class="btn-discover">Tümünü Gör</button>
+        </div>
+        <div class="grid-products">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=300&fit=crop" alt="Babaya Özel Set Erkek Figürü">
+                <h4>Babaya Özel Kahve & Çikolata Hediye Seti</h4>
+                <p class="price">450.00 TL</p>
+            </div>
+            <div class="product-card"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400&h=300&fit=crop" alt="Espresso"><h4>Yoğun Espresso Çekirdek Harmanı</h4><p class="price">210.00 TL</p></div>
+            <div class="product-card"><img src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?w=400&h=300&fit=crop" alt="Cüzdan"><h4>Kişiye Özel Hakiki Deri Cüzdan</h4><p class="price">410.00 TL</p></div>
+            <div class="product-card"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop" alt="Saat"><h4>İsme Özel Şık Metal Kol Saati</h4><p class="price">890.00 TL</p></div>
+        </div>
+    </section>
+
+    <!-- Yıl Dönümü -->
+    <section class="product-slider">
+        <div class="slider-header">
+            <h2>Yıl Dönümü</h2>
+            <button class="btn-discover">Hemen Keşfet</button>
+        </div>
+        <div class="grid-products">
+            <div class="product-card"><img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=400&h=300&fit=crop" alt="Yıl dönümü"><h4>Yıl Dönümüne Özel Fotoğraflı Çikolata</h4><p class="price">299.00 TL</p></div>
+            <div class="product-card"><img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=400&h=300&fit=crop" alt="Yıl dönümü"><h4>Sonsuz Aşk Tasarımlı Hediye Kutusu</h4><p class="price">480.00 TL</p></div>
+            <div class="product-card"><img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&h=300&fit=crop" alt="Yıl dönümü"><h4>Fotoğraflı Anı Defteri</h4><p class="price">150.00 TL</p></div>
+        </div>
+    </section>
+
+    <!-- Happy Made Keşfet -->
+    <section class="product-slider bg-light">
+        <div class="slider-header">
+            <h2>Happy Made Keşfet</h2>
+            <button class="btn-discover">Hemen Keşfet</button>
+        </div>
+        <div class="grid-products">
+            <div class="product-card"><img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=300&fit=crop" alt="Kitap"><h4>Kişiye Özel Konsept Hediye Kutusu</h4><p class="price">420.00 TL</p></div>
+            <div class="product-card"><img src="https://images.unsplash.com/photo-1584916201218-f4242ceb4809?w=400&h=300&fit=crop" alt="Parfüm"><h4>Bambu Kokulu Mum Seti</h4><p class="price">190.00 TL</p></div>
+            <div class="product-card"><img src="https://images.unsplash.com/photo-1512446816042-444d641267d4?w=400&h=300&fit=crop" alt="Planlayıcı"><h4>Motivasyon Planlayıcı Ajanda</h4><p class="price">135.00 TL</p></div>
+            <div class="product-card"><img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=400&h=300&fit=crop" alt="Kutu"><h4>Film Gecesi Atıştırmalık Kutusu</h4><p class="price">300.00 TL</p></div>
+        </div>
+    </section>
+
+    <!-- Sevgiliye Hediye -->
+    <section class="product-slider">
+        <div class="slider-header">
+            <h2>Sevgiliye Hediye</h2>
+            <button class="btn-discover">Hemen Keşfet</button>
+        </div>
+        <div class="grid-products">
+            <div class="product-card"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=400&h=300&fit=crop" alt="Aşk Kolye"><h4>100 Dilde Seni Seviyorum Kolyesi</h4><p class="price">250.00 TL</p></div>
+            <div class="product-card"><img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=400&h=300&fit=crop" alt="Aşk"><h4>Kalp Tasarımlı Ahşap Müzik Kutusu</h4><p class="price">380.00 TL</p></div>
+            <div class="product-card"><img src="https://images.unsplash.com/photo-1548907040-4baa42d10919?w=400&h=300&fit=crop" alt="Aşk"><h4>Sevgiliye Özel Premium Çikolata</h4><p class="price">210.00 TL</p></div>
+        </div>
+    </section>
+
+    <!-- En Yeniler -->
+    <section class="product-slider bg-light">
+        <div class="slider-header">
+            <h2>En Yeniler (Yeni Ürünler)</h2>
+            <button class="btn-discover">Hemen Keşfet</button>
+        </div>
+        <div class="grid-products">
+            <div class="product-card"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop" alt="Müzik"><h4>Spotify Kodlu Anahtarlık</h4><p class="price">85.00 TL</p></div>
+            <div class="product-card"><img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=300&fit=crop" alt="Kitap Defter"><h4>Deri Kapaklı Gezgin Defteri</h4><p class="price">175.00 TL</p></div>
+            <div class="product-card"><img src="https://images.unsplash.com/photo-1512446816042-444d641267d4?w=400&h=300&fit=crop" alt="Kalem"><h4>İsme Özel Lüks Dolma Kalem</h4><p class="price">520.00 TL</p></div>
+        </div>
+    </section>
+
+    <!-- Süper İndirimli Hediyeler -->
+    <section class="product-slider discount-bg">
+        <div class="slider-header">
+            <h2>Süper İndirimli Hediyeler</h2>
+            <button class="btn-discover">Fırsatları Yakala</button>
+        </div>
+        <div class="grid-products">
+            <div class="product-card">
+                <span class="badge-discount">%40 İndirim</span>
+                <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=400&h=300&fit=crop" alt="Kupa">
+                <h4>Renk Değiştiren Sihirli Kupa <br><del style="color:#999; font-size:0.9rem; font-weight:normal;">200.00 TL</del></h4>
+                <p class="price">120.00 TL</p>
+            </div>
+            <div class="product-card">
+                <span class="badge-discount">%34 İndirim</span>
+                <img src="https://images.unsplash.com/photo-1548907040-4baa42d10919?w=400&h=300&fit=crop" alt="Çikolata">
+                <h4>Madlen Çikolata Kutusu <br><del style="color:#999; font-size:0.9rem; font-weight:normal;">250.00 TL</del></h4>
+                <p class="price">165.00 TL</p>
+            </div>
+            <div class="product-card">
+                <span class="badge-discount">%33 İndirim</span>
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop" alt="Saat">
+                <h4>Minimalist Tasarım Kol Saati <br><del style="color:#999; font-size:0.9rem; font-weight:normal;">450.00 TL</del></h4>
+                <p class="price">299.00 TL</p>
+            </div>
+            <div class="product-card">
+                <span class="badge-discount">%45 İndirim</span>
+                <img src="https://images.unsplash.com/photo-1584916201218-f4242ceb4809?w=400&h=300&fit=crop" alt="Mum">
+                <h4>Kokulu Taş ve Dekoratif Mum Seti <br><del style="color:#999; font-size:0.9rem; font-weight:normal;">180.00 TL</del></h4>
+                <p class="price">99.00 TL</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHATSAPP FLOATING BUTTON -->
+    <a href="#" class="whatsapp-btn" target="_blank" title="WhatsApp Sipariş Hattı">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Popüler Kategoriler</h3>
+                <ul>
+                    <li><a href="#">Babalar Günü Hediyesi</a></li>
+                    <li><a href="#">Babaya Hediye</a></li>
+                    <li><a href="#">Yıldönümü Hediyeleri</a></li>
+                    <li><a href="#">Sevgiliye Hediye</a></li>
+                    <li><a href="#">Doğum Günü Hediyeleri</a></li>
+                    <li><a href="#">Kadına Hediye</a></li>
+                    <li><a href="#">Erkeğe Hediye</a></li>
+                    <li><a href="#">Arkadaşa Hediye</a></li>
+                    <li><a href="#">Hediye Kutusu</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Müşteri Hizmetleri</h3>
+                <ul>
+                    <li><a href="#">Hakkımızda</a></li>
+                    <li><a href="#">İletişim Formu</a></li>
+                    <li><a href="#">Sıkça Sorulan Sorular</a></li>
+                    <li><a href="#">Kargo ve Teslimat Şartları</a></li>
+                    <li><a href="#">İade ve Değişim Koşulları</a></li>
+                    <li><a href="#">Ödeme Seçenekleri</a></li>
+                    <li><a href="#">Güvenli Alışveriş Rehberi</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Blog'dan İlgi Çekici Yazılar</h3>
+                <ul>
+                    <li><a href="#">Babalar Gününde Ne Alınır?</a></li>
+                    <li><a href="#">Eşe Sürpriz Hediye Önerileri</a></li>
+                    <li><a href="#">Uzaktaki Sevgiliye Duygusal Sözler</a></li>
+                    <li><a href="#">Kısa ve Net: Dijital Dünyada İçerik Üretimi</a></li>
+                    <li><a href="#">Anlamlı Yıldönümü Mesajları</a></li>
+                    <li><a href="#">Burçlara Göre Hediye Seçimi</a></li>
+                    <li><a href="#">Saatlerin Anlamı ve Yorumları</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col contact-info">
+                <h3>Bize Ulaşın</h3>
+                <p><i class="fas fa-map-marker-alt"></i> İstanbul, Üçyüzlü / Türkiye</p>
+                <p><i class="fas fa-envelope"></i> destek@happymade.com</p>
+                <p><i class="fas fa-phone-alt"></i> 0850 123 45 67</p>
+                <p><i class="fab fa-whatsapp"></i> 0555 987 65 43</p>
+                
+                <div class="social-icons">
+                    <a href="#" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" title="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>Telif hakkı &copy; 2026 Happy Made E-Ticaret A.Ş. Tüm hakları saklıdır. Altyapı HTML5 & CSS3 ile tasarlanmıştır.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+ </body>
+</html>
